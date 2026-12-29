@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agal Febri Andreawan — Portofolio &amp; Pengalaman Kerja</title>
+  <title>Agal Febri Andreawan — Portofolio &amp; CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -35,8 +35,8 @@
       background-color: #070b12;
       color: #e6eef8;
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.12), transparent 42%);
+        radial-gradient(circle at 14% 8%, rgba(37, 99, 235, 0.2), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.13), transparent 45%);
     }
 
     .filter-hidden {
@@ -44,7 +44,7 @@
     }
 
     .hairline-card {
-      background: linear-gradient(180deg, rgba(14, 22, 36, 0.92), rgba(9, 14, 24, 0.96));
+      background: linear-gradient(180deg, rgba(14, 22, 36, 0.94), rgba(9, 14, 24, 0.98));
       border: 1px solid #1e2f46;
       transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -55,49 +55,64 @@
       box-shadow: 0 14px 30px -18px rgba(37, 99, 235, 0.45);
     }
 
-    /* Animasi Laptop Buka-Tutup (CSS 3D + kontrol JS) */
-    .laptop-stage {
-      perspective: 1100px;
-    }
-
+    /* Animasi Laptop Buka-Tutup */
+    .laptop-stage { perspective: 1100px; }
     .laptop-lid {
       transform-origin: bottom center;
       transform: rotateX(-96deg);
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
       backface-visibility: hidden;
     }
+    .laptop-stage.is-open .laptop-lid { transform: rotateX(0deg); }
 
-    .laptop-stage.is-open .laptop-lid {
-      transform: rotateX(0deg);
+    /* Kabel internet merah & kuning mengalir */
+    @keyframes cableFlow {
+      to { stroke-dashoffset: -120; }
+    }
+    .cable-red {
+      stroke-dasharray: 14 10;
+      animation: cableFlow 1.6s linear infinite;
+    }
+    .cable-yellow {
+      stroke-dasharray: 14 10;
+      animation: cableFlow 2.1s linear infinite reverse;
     }
 
-    .laptop-screen-glow {
-      opacity: 0.15;
-      transition: opacity 0.6s ease 0.25s;
+    /* Efek minuman dituang ke blok F&B */
+    @keyframes pourStream {
+      0% { transform: scaleY(0.15); opacity: 0.4; }
+      50% { transform: scaleY(1); opacity: 0.95; }
+      100% { transform: scaleY(0.2); opacity: 0.45; }
+    }
+    @keyframes liquidWave {
+      0%, 100% { transform: translateX(0) scaleY(1); }
+      50% { transform: translateX(-12%) scaleY(1.12); }
+    }
+    .pour-stream {
+      transform-origin: top center;
+      animation: pourStream 2.4s ease-in-out infinite;
+    }
+    .liquid-fill {
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.16) 0%, rgba(146, 64, 14, 0.34) 55%, rgba(37, 99, 235, 0.22) 100%);
+      animation: liquidWave 3.6s ease-in-out infinite;
     }
 
-    .laptop-stage.is-open .laptop-screen-glow {
+    /* Accordion detail */
+    .detail-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease;
+      opacity: 0;
+    }
+    .detail-panel.is-open {
+      max-height: 520px;
       opacity: 1;
     }
 
     @media print {
-      body {
-        background: #ffffff !important;
-        background-image: none !important;
-        color: #0f172a !important;
-        font-size: 10.5pt;
-      }
-      .no-print,
-      #project-modal,
-      #toast-container {
-        display: none !important;
-      }
-      .hairline-card {
-        background: #ffffff !important;
-        border-color: #cbd5e1 !important;
-        box-shadow: none !important;
-        transform: none !important;
-      }
+      body { background: #fff !important; color: #0f172a !important; }
+      .no-print, #project-modal, #toast-container { display: none !important; }
+      .detail-panel { max-height: none !important; opacity: 1 !important; }
     }
   </style>
 </head>
@@ -108,337 +123,305 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
       <a href="#top" class="flex items-baseline gap-2.5 text-ink">
         <span class="font-serif text-xl font-bold tracking-tight">Agal F. Andreawan</span>
-        <span class="hidden sm:inline text-xs italic font-serif text-skyAccent">Portofolio &amp; CV</span>
+        <span class="hidden sm:inline text-xs italic font-serif text-skyAccent">IT Support &amp; Ops</span>
       </a>
-
-      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.14em] font-semibold text-muted">
-        <a href="#pengalaman" class="hover:text-skyAccent transition-colors">Pengalaman</a>
-        <a href="#portofolio" class="hover:text-skyAccent transition-colors">Portofolio</a>
-        <a href="#pendidikan" class="hover:text-skyAccent transition-colors">Pendidikan</a>
-        <a href="#kontak" class="hover:text-skyAccent transition-colors">Kontak</a>
+      <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.14em] font-semibold text-muted">
+        <a href="#pengalaman" class="hover:text-skyAccent">Pengalaman</a>
+        <a href="#fnb-pour" class="hover:text-skyAccent">F&amp;B</a>
+        <a href="#keahlian" class="hover:text-skyAccent">Keahlian</a>
+        <a href="#kontak" class="hover:text-skyAccent">Kontak</a>
       </nav>
-
-      <button
-        type="button"
-        onclick="window.print()"
-        class="inline-flex items-center gap-2 rounded-full border border-skyAccent/40 bg-panel px-4 py-2 text-xs font-semibold tracking-wide text-ink hover:border-skyAccent hover:text-skyAccent transition-colors cursor-pointer"
-      >
-        <span>Cetak / PDF CV</span>
-      </button>
+      <div class="flex items-center gap-2">
+        <a
+          href="https://www.linkedin.com/in/agal-febri-andreawan-aa0a2b1b4?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-full bg-cobalt px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+        >
+          LinkedIn
+        </a>
+        <button type="button" onclick="window.print()" class="rounded-full border border-skyAccent/40 bg-panel px-3.5 py-2 text-xs font-semibold text-ink hover:border-skyAccent cursor-pointer">
+          PDF
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
+    <!-- Hero + Laptop -->
     <section class="border-b border-line">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 lg:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div class="lg:col-span-7 space-y-6">
-            <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.16em] text-muted font-semibold">
-              <span class="inline-flex items-center gap-2 text-skyAccent">
-                <span class="h-1.5 w-1.5 rounded-full bg-skyAccent"></span>
-                Pamulang, Tangerang Selatan
-              </span>
-              <span class="text-line">/</span>
-              <span>Sistem Informasi &amp; Operasional</span>
-            </div>
-
-            <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.05]">
-              Agal Febri Andreawan
-            </h1>
-
-            <p class="font-serif italic text-lg sm:text-2xl text-skyAccent/90 leading-snug max-w-2xl">
-              Jembatan antara dukungan IT lapangan, rekayasa sistem web, dan kepemimpinan operasional outlet.
-            </p>
-
-            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-2xl">
-              Mahasiswa tingkat akhir S1 Sistem Informasi Universitas Pamulang (IPK 3,31) dan lulusan SMK TKJ 2020. Berpengalaman di dukungan teknis IT, pemeliharaan infrastruktur lapangan, pengembangan web PHP/MySQL, serta operasional F&amp;B ritel.
-            </p>
-
-            <!-- Filter Peran -->
-            <div class="pt-1 no-print">
-              <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-muted mb-2.5">
-                Filter Fokus Peran
-              </p>
-              <div id="role-filters" class="inline-flex flex-wrap gap-2" role="tablist">
-                <button type="button" data-filter="all" role="tab" aria-selected="true"
-                  class="role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-cobalt text-white transition-colors cursor-pointer">
-                  Semua
-                </button>
-                <button type="button" data-filter="it" role="tab" aria-selected="false"
-                  class="role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border border-line bg-panel text-ink hover:border-skyAccent hover:text-skyAccent transition-colors cursor-pointer">
-                  Fokus IT
-                </button>
-                <button type="button" data-filter="fnb" role="tab" aria-selected="false"
-                  class="role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border border-line bg-panel text-ink hover:border-skyAccent hover:text-skyAccent transition-colors cursor-pointer">
-                  Fokus F&amp;B
-                </button>
-              </div>
-            </div>
-
-            <!-- Aksi Cepat + LinkedIn -->
-            <div class="flex flex-wrap items-center gap-3 pt-2 no-print">
-              <a
-                href="GANTI_LINK_LINKEDIN_KAMU"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500 transition-colors"
-              >
-                <span>LinkedIn</span>
-              </a>
-              <button
-                type="button"
-                data-copy="agalfebriandreawan9@gmail.com"
-                data-label="Email"
-                class="copy-btn inline-flex items-center gap-2 rounded-full border border-skyAccent/40 bg-panel px-5 py-2.5 text-sm font-semibold text-ink hover:border-skyAccent transition-colors cursor-pointer"
-              >
-                <span>Salin Email</span>
-              </button>
-              <button
-                type="button"
-                data-copy="085602843921"
-                data-label="WhatsApp"
-                class="copy-btn inline-flex items-center gap-2 rounded-full border border-line bg-panel px-5 py-2.5 text-sm font-semibold text-ink hover:border-skyAccent transition-colors cursor-pointer"
-              >
-                <span>Salin WhatsApp</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Animasi Laptop Buka-Tutup -->
-          <div class="lg:col-span-5 hairline-card rounded-2xl p-6 space-y-4 no-print">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] uppercase tracking-[0.18em] font-semibold text-skyAccent">Workspace Preview</span>
-              <button
-                type="button"
-                id="toggle-laptop-btn"
-                class="rounded-full border border-skyAccent/40 bg-panelAlt px-3 py-1 text-xs font-semibold text-ink hover:border-skyAccent cursor-pointer"
-              >
-                Buka / Tutup Laptop
-              </button>
-            </div>
-
-            <div id="laptop-stage" class="laptop-stage is-open pt-4 pb-2 flex flex-col items-center">
-              <!-- Layar / Lid -->
-              <div class="laptop-lid w-full max-w-[320px] rounded-t-xl border-2 border-slate-700 bg-slate-950 p-3 shadow-2xl">
-                <div class="laptop-screen-glow rounded-lg bg-gradient-to-br from-blue-600/30 via-sky-500/15 to-slate-900 border border-skyAccent/30 p-4 space-y-2">
-                  <div class="flex items-center gap-1.5">
-                    <span class="h-2 w-2 rounded-full bg-skyAccent"></span>
-                    <span class="text-[10px] uppercase tracking-widest text-skyAccent font-semibold">SI RAB AHSP • PHP/MySQL</span>
-                  </div>
-                  <p class="font-serif text-sm font-semibold text-white">Agal Febri Andreawan</p>
-                  <p class="text-[11px] text-slate-300">IT Support • Network • Sistem Informasi (IPK 3,31)</p>
-                </div>
-              </div>
-              <!-- Base / Keyboard -->
-              <div class="w-full max-w-[360px] h-4 rounded-b-xl bg-gradient-to-b from-slate-700 to-slate-900 border border-slate-600 flex items-center justify-center">
-                <span class="w-12 h-1 rounded-full bg-slate-500/70"></span>
-              </div>
-            </div>
-
-            <p class="text-xs text-muted text-center">
-              Animasi memakai CSS 3D <code class="text-skyAccent">rotateX</code> dan dikontrol oleh JavaScript (klik tombol atau <span class="text-ink">scroll</span>).
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pengalaman Kerja (Reverse Chronological) -->
-    <section id="pengalaman" class="py-14 sm:py-18 border-b border-line">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end border-b border-line pb-6">
-          <div class="md:col-span-7">
-            <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-skyAccent">Kronologi Terbalik</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-1">Pengalaman Kerja</h2>
-          </div>
-          <p class="md:col-span-5 text-sm text-muted leading-relaxed">
-            Sancha Indonesia dan Es Teh Indonesia dicatat sebagai dua entri perusahaan terpisah.
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <p class="text-xs uppercase tracking-[0.16em] text-skyAccent font-semibold">
+            Permata Pamulang, Tangerang Selatan • S1 Sistem Informasi (TA)
           </p>
-        </div>
+          <h1 class="font-serif text-4xl sm:text-6xl font-semibold tracking-tight text-ink leading-[1.05]">
+            Agal Febri Andreawan
+          </h1>
+          <p class="text-sm sm:text-base text-muted leading-relaxed">
+            Mahasiswa Sistem Informasi semester TA dengan latar belakang SMK Teknik Komputer dan Jaringan (SMK Al-Islam Surakarta, 2017–2020). Berpengalaman di infrastruktur IT, troubleshooting jaringan &amp; perangkat, RAB Server NAS, sistem proteksi kebakaran ruang server, serta manajemen operasional outlet F&amp;B.
+          </p>
 
-        <div class="space-y-4">
-          <article data-role="fnb" class="filter-item hairline-card rounded-2xl p-6 sm:p-7">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-              <div class="md:col-span-3 text-xs uppercase tracking-[0.14em] font-semibold text-skyAccent">Des 2025 – Sekarang</div>
-              <div class="md:col-span-9 space-y-2">
-                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">Sancha Indonesia</h3>
-                <p class="text-sm font-semibold text-skyAccent">Crew Store → proses Head Store</p>
-                <p class="text-sm text-muted">Operasional harian gerai, koordinasi shift, stok, dan persiapan tanggung jawab Head Store.</p>
-              </div>
-            </div>
-          </article>
-
-          <article data-role="fnb" class="filter-item hairline-card rounded-2xl p-6 sm:p-7">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-              <div class="md:col-span-3 text-xs uppercase tracking-[0.14em] font-semibold text-muted">Entri Terpisah</div>
-              <div class="md:col-span-9 space-y-2">
-                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">Es Teh Indonesia</h3>
-                <p class="text-sm font-semibold text-skyAccent">Crew Store</p>
-                <p class="text-sm text-muted">Pelayanan gerai, standar kebersihan, alur produksi minuman, dan pengecekan inventori.</p>
-              </div>
-            </div>
-          </article>
-
-          <article data-role="it fnb" class="filter-item hairline-card rounded-2xl p-6 sm:p-7">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-              <div class="md:col-span-3 text-xs uppercase tracking-[0.14em] font-semibold text-muted">Proyek &amp; Admin</div>
-              <div class="md:col-span-9 space-y-2">
-                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">PT Yasa Pawana Akatara</h3>
-                <p class="text-sm font-semibold text-skyAccent">Dukungan Administrasi &amp; Koordinasi Lapangan</p>
-                <p class="text-sm text-muted">Pendataan kebutuhan material, sinkronisasi dokumen proyek, dan administrasi operasional.</p>
-              </div>
-            </div>
-          </article>
-
-          <article data-role="it" class="filter-item hairline-card rounded-2xl p-6 sm:p-7">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-              <div class="md:col-span-3 text-xs uppercase tracking-[0.14em] font-semibold text-skyAccent">Infrastruktur</div>
-              <div class="md:col-span-9 space-y-2">
-                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">PT Berca Hardaya Perkasa</h3>
-                <p class="text-sm font-semibold text-skyAccent">Teknisi Lapangan — Fire Suppression System (Vendor Telkomsel)</p>
-                <p class="text-sm text-muted">Instalasi, inspeksi, dan pemeliharaan berkala sistem proteksi kebakaran infrastruktur telekomunikasi.</p>
-              </div>
-            </div>
-          </article>
-
-          <article data-role="it" class="filter-item hairline-card rounded-2xl p-6 sm:p-7">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-              <div class="md:col-span-3 text-xs uppercase tracking-[0.14em] font-semibold text-skyAccent">Apr 2021 – Feb 2022</div>
-              <div class="md:col-span-9 space-y-2">
-                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">PT Dinasti Kreatif Indonesia (Teguk)</h3>
-                <p class="text-sm font-semibold text-skyAccent">Magang IT Support (3 bulan) → IT Staff</p>
-                <p class="text-sm text-muted">Dukungan teknis harian, perawatan jaringan/perangkat outlet, dan eskalasi kendala operasional.</p>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Portofolio -->
-    <section id="portofolio" class="py-14 sm:py-18 border-b border-line">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-10">
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Portofolio &amp; Proyek</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div data-role="it" class="filter-item hairline-card rounded-2xl p-6 flex flex-col justify-between">
-            <div class="space-y-2.5">
-              <p class="text-[11px] uppercase tracking-[0.16em] font-semibold text-skyAccent">01 / Sistem Web</p>
-              <h3 class="font-serif text-xl font-semibold text-ink">Sistem Informasi Estimasi RAB Konstruksi</h3>
-              <p class="text-sm text-muted">AHSP &amp; Waterfall untuk PT Caturgriya Naradipa (PHP, MySQL, ekspor Excel).</p>
-            </div>
-            <button type="button" onclick="openProjectModal('rab')" class="mt-6 border-t border-line pt-4 text-left text-xs uppercase tracking-[0.14em] font-semibold text-skyAccent cursor-pointer no-print">
-              Buka Detail →
-            </button>
+          <div class="flex flex-wrap gap-2 no-print" id="role-filters">
+            <button type="button" data-filter="all" class="role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-cobalt text-white cursor-pointer">Semua</button>
+            <button type="button" data-filter="it" class="role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border border-line bg-panel text-ink hover:border-skyAccent cursor-pointer">Fokus IT</button>
+            <button type="button" data-filter="fnb" class="role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border border-line bg-panel text-ink hover:border-skyAccent cursor-pointer">Fokus F&amp;B</button>
           </div>
 
-          <div data-role="fnb" class="filter-item hairline-card rounded-2xl p-6 flex flex-col justify-between">
-            <div class="space-y-2.5">
-              <p class="text-[11px] uppercase tracking-[0.16em] font-semibold text-skyAccent">02 / Riset F&amp;B</p>
-              <h3 class="font-serif text-xl font-semibold text-ink">Resep &amp; Riset Minuman Komersial</h3>
-              <p class="text-sm text-muted">Standarisasi takaran, konsistensi rasa, dan estimasi HPP bahan baku gerai.</p>
-            </div>
-            <button type="button" onclick="openProjectModal('resep')" class="mt-6 border-t border-line pt-4 text-left text-xs uppercase tracking-[0.14em] font-semibold text-skyAccent cursor-pointer no-print">
-              Buka Detail →
-            </button>
+          <div class="flex flex-wrap gap-3 pt-1 no-print">
+            <button type="button" data-copy="agalfebriandreawan9@gmail.com" data-label="Email" class="copy-btn rounded-full border border-skyAccent/40 bg-panel px-4 py-2.5 text-sm font-semibold text-ink hover:border-skyAccent cursor-pointer">Salin Email</button>
+            <button type="button" data-copy="0856-0284-3921" data-label="WhatsApp" class="copy-btn rounded-full border border-line bg-panel px-4 py-2.5 text-sm font-semibold text-ink hover:border-skyAccent cursor-pointer">Salin WA</button>
+            <a href="https://www.linkedin.com/in/agal-febri-andreawan-aa0a2b1b4?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500">Profil LinkedIn</a>
           </div>
+        </div>
 
-          <div data-role="fnb it" class="filter-item hairline-card rounded-2xl p-6 flex flex-col justify-between">
-            <div class="space-y-2.5">
-              <p class="text-[11px] uppercase tracking-[0.16em] font-semibold text-skyAccent">03 / Visual</p>
-              <h3 class="font-serif text-xl font-semibold text-ink">Fotografi Stok &amp; Kurasi Visual</h3>
-              <p class="text-sm text-muted">Arsip foto stok bertema kucing &amp; bokeh dengan penamaan metadata rapi.</p>
+        <div class="lg:col-span-5 hairline-card rounded-2xl p-6 space-y-4 no-print">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] uppercase tracking-[0.18em] font-semibold text-skyAccent">Laptop Preview</span>
+            <button type="button" id="toggle-laptop-btn" class="rounded-full border border-skyAccent/40 bg-panelAlt px-3 py-1 text-xs font-semibold text-ink cursor-pointer">Buka / Tutup</button>
+          </div>
+          <div id="laptop-stage" class="laptop-stage is-open pt-4 pb-2 flex flex-col items-center">
+            <div class="laptop-lid w-full max-w-[310px] rounded-t-xl border-2 border-slate-700 bg-slate-950 p-3 shadow-2xl">
+              <div class="rounded-lg bg-gradient-to-br from-blue-600/30 via-sky-500/15 to-slate-900 border border-skyAccent/30 p-4 space-y-1.5">
+                <p class="text-[10px] uppercase tracking-widest text-skyAccent font-semibold">IT Support • Network • DB</p>
+                <p class="font-serif text-sm font-semibold text-white">Agal Febri Andreawan</p>
+                <p class="text-[11px] text-slate-300">UNPAM Sistem Informasi • SMK TKJ</p>
+              </div>
             </div>
-            <button type="button" onclick="openProjectModal('foto')" class="mt-6 border-t border-line pt-4 text-left text-xs uppercase tracking-[0.14em] font-semibold text-skyAccent cursor-pointer no-print">
-              Buka Detail →
-            </button>
+            <div class="w-full max-w-[350px] h-4 rounded-b-xl bg-gradient-to-b from-slate-700 to-slate-900 border border-slate-600"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pendidikan -->
-    <section id="pendidikan" class="py-14 sm:py-18 border-b border-line">
+    <!-- Pengalaman Kerja + Kabel Internet Merah & Kuning -->
+    <section id="pengalaman" class="py-14 border-b border-line">
       <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8">
-        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Pendidikan</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="hairline-card rounded-2xl p-6">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="font-serif text-xl font-semibold text-ink">S1 Sistem Informasi</h3>
-              <span class="text-xs font-semibold text-skyAccent">IPK 3,31</span>
-            </div>
-            <p class="text-sm text-muted mt-1">Universitas Pamulang — Tahap Tugas Akhir / Skripsi</p>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-skyAccent">Riwayat Terverifikasi CV</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-1">Pengalaman Kerja</h2>
+        </div>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Kabel Internet Turun Belok-Belok (Merah & Kuning saja) -->
+          <div class="hidden lg:flex lg:col-span-2 justify-center sticky top-24 h-[560px] pointer-events-none no-print" aria-hidden="true">
+            <svg viewBox="0 0 120 560" class="w-28 h-full overflow-visible">
+              <path
+                d="M 38 0 C 38 75, 86 95, 86 165 C 86 235, 28 265, 28 345 C 28 425, 88 455, 88 555"
+                fill="none"
+                stroke="#ef4444"
+                stroke-width="5"
+                stroke-linecap="round"
+                class="cable-red"
+              />
+              <path
+                d="M 78 0 C 78 75, 30 95, 30 165 C 30 235, 88 265, 88 345 C 88 425, 28 455, 28 555"
+                fill="none"
+                stroke="#facc15"
+                stroke-width="5"
+                stroke-linecap="round"
+                class="cable-yellow"
+              />
+            </svg>
           </div>
-          <div class="hairline-card rounded-2xl p-6">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="font-serif text-xl font-semibold text-ink">SMK Teknik Komputer dan Jaringan</h3>
-              <span class="text-xs font-semibold text-muted">Lulus 2020</span>
-            </div>
-            <p class="text-sm text-muted mt-1">Dasar jaringan, perangkat keras, dan troubleshooting teknis</p>
+
+          <div class="lg:col-span-10 space-y-4">
+            <!-- 1. Sanvi Boga -->
+            <article data-role="fnb" class="filter-item hairline-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs font-semibold text-skyAccent">Desember 2025 – September 2026</p>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">PT. SANVI BOGA INDONESIA — Head Store</h3>
+                </div>
+                <button type="button" data-toggle="exp-sanvi" class="exp-btn rounded-full border border-skyAccent/40 bg-panelAlt px-4 py-1.5 text-xs font-semibold text-skyAccent hover:bg-cobalt hover:text-white cursor-pointer">
+                  Klik untuk Tampilkan Detail
+                </button>
+              </div>
+              <div id="exp-sanvi" class="detail-panel mt-3">
+                <ul class="list-disc pl-5 space-y-1.5 text-sm text-muted border-t border-line pt-3">
+                  <li>Melakukan estimasi bahan baku dan PO order bahan baku.</li>
+                  <li>Menyusun laporan penjualan harian.</li>
+                  <li>Membuat jadwal untuk anggota crew.</li>
+                  <li>Menjalankan operasional outlet dan pelayanan pelanggan.</li>
+                  <li>Mendukung kegiatan promosi dan event penjualan.</li>
+                  <li>Melakukan pencatatan stok dan laporan operasional penjualan.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 2. Es Teh Indonesia Makmur -->
+            <article data-role="fnb" class="filter-item hairline-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs font-semibold text-skyAccent">April 2024 – Agustus 2025</p>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">PT. ES TEH Indonesia Makmur — Crew Toko</h3>
+                </div>
+                <button type="button" data-toggle="exp-esteh" class="exp-btn rounded-full border border-skyAccent/40 bg-panelAlt px-4 py-1.5 text-xs font-semibold text-skyAccent hover:bg-cobalt hover:text-white cursor-pointer">
+                  Klik untuk Tampilkan Detail
+                </button>
+              </div>
+              <div id="exp-esteh" class="detail-panel mt-3">
+                <ul class="list-disc pl-5 space-y-1.5 text-sm text-muted border-t border-line pt-3">
+                  <li>Menjalankan operasional outlet dan pelayanan pelanggan.</li>
+                  <li>Mendukung kegiatan promosi dan event penjualan.</li>
+                  <li>Melakukan pencatatan stok dan laporan operasional penjualan.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 3. PT Yasa Pawana Akatara -->
+            <article data-role="it" class="filter-item hairline-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs font-semibold text-skyAccent">Desember 2023 – Februari 2024</p>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">PT YASA PAWANA AKATARA — IT Support</h3>
+                </div>
+                <button type="button" data-toggle="exp-yasa" class="exp-btn rounded-full border border-skyAccent/40 bg-panelAlt px-4 py-1.5 text-xs font-semibold text-skyAccent hover:bg-cobalt hover:text-white cursor-pointer">
+                  Klik untuk Tampilkan Detail
+                </button>
+              </div>
+              <div id="exp-yasa" class="detail-panel mt-3">
+                <ul class="list-disc pl-5 space-y-1.5 text-sm text-muted border-t border-line pt-3">
+                  <li>Troubleshooting dan perbaikan perangkat keras.</li>
+                  <li>Instalasi, konfigurasi, dan maintenance sistem operasi serta software pendukung kerja.</li>
+                  <li>Mendiagnosis dan menyelesaikan kendala teknis perangkat secara cepat dan efisien.</li>
+                  <li>Menyiapkan RAB untuk instalasi Server NAS.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 4. PT Berca Hardaya Perkasa -->
+            <article data-role="it" class="filter-item hairline-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs font-semibold text-skyAccent">September 2022 – Desember 2022</p>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">PT. BERCA HARDAYA PERKASA — Teknisi</h3>
+                </div>
+                <button type="button" data-toggle="exp-berca" class="exp-btn rounded-full border border-skyAccent/40 bg-panelAlt px-4 py-1.5 text-xs font-semibold text-skyAccent hover:bg-cobalt hover:text-white cursor-pointer">
+                  Klik untuk Tampilkan Detail
+                </button>
+              </div>
+              <div id="exp-berca" class="detail-panel mt-3">
+                <ul class="list-disc pl-5 space-y-1.5 text-sm text-muted border-t border-line pt-3">
+                  <li>Instalasi dan maintenance sistem fire suppression pada ruang server TELKOMSEL.</li>
+                  <li>Mendukung troubleshooting dan pengujian sistem fire suppression.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- 5. PT Dinasti Kreatif Indonesia -->
+            <article data-role="it fnb" class="filter-item hairline-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p class="text-xs font-semibold text-skyAccent">November 2021 – Februari 2022</p>
+                  <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink">PT. Dinasti Kreatif Indonesia — IT Support</h3>
+                </div>
+                <button type="button" data-toggle="exp-dinasti" class="exp-btn rounded-full border border-skyAccent/40 bg-panelAlt px-4 py-1.5 text-xs font-semibold text-skyAccent hover:bg-cobalt hover:text-white cursor-pointer">
+                  Klik untuk Tampilkan Detail
+                </button>
+              </div>
+              <div id="exp-dinasti" class="detail-panel mt-3">
+                <ul class="list-disc pl-5 space-y-1.5 text-sm text-muted border-t border-line pt-3">
+                  <li>Maintenance perangkat dan jaringan outlet.</li>
+                  <li>Troubleshooting jaringan dan perangkat IT guna meminimalkan gangguan operasional.</li>
+                  <li>Mengoptimalkan visibilitas bisnis outlet melalui Google Business dan SEO.</li>
+                  <li>Membuat dan mengelola iklan digital menggunakan Google Ads.</li>
+                  <li>Mensupport tim marketing untuk kegiatan podcast TEGUK.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blok F&B: Efek Minuman Dituang ke Tulisan -->
+    <section id="fnb-pour" data-role="fnb" class="filter-item py-14 border-b border-line">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="relative overflow-hidden rounded-3xl border border-amber-500/35 bg-panel p-8 sm:p-10">
+          <div class="liquid-fill pointer-events-none absolute inset-x-0 bottom-0 h-2/3 opacity-70"></div>
+          <!-- Aliran minuman turun dari atas -->
+          <div class="pour-stream pointer-events-none absolute right-8 sm:right-16 top-0 w-3.5 h-44 rounded-b-full bg-gradient-to-b from-amber-200 via-amber-500 to-amber-800/80 blur-[0.5px]"></div>
+
+          <div class="relative z-10 max-w-3xl space-y-4">
+            <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-amber-300">F&amp;B Operations Narrative</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white">
+              Pengalaman Operasional &amp; Kepemimpinan Gerai F&amp;B
+            </h2>
+            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+              Dalam perjalanan di industri F&amp;B—mulai dari posisi Crew Toko di PT. ES TEH Indonesia Makmur (April 2024 – Agustus 2025) hingga dipercaya sebagai Head Store di PT. SANVI BOGA INDONESIA (Desember 2025 – September 2026)—fokus utamaku bukan sekadar menyajikan minuman di jam ramai, melainkan menjaga kesinambungan seluruh rantai operasional outlet. Mulai dari estimasi kebutuhan bahan baku, penyusunan PO order agar stok tidak *stockout* maupun *overstock*, pengaturan jadwal shift crew, pencatatan inventori harian, penyusunan laporan penjualan, hingga dukungan promosi dan *event* penjualan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pendidikan & Keahlian -->
+    <section id="keahlian" class="py-14 border-b border-line">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-4">
+          <h2 class="font-serif text-3xl font-semibold text-ink">Pendidikan</h2>
+          <div class="hairline-card rounded-2xl p-5 space-y-1">
+            <p class="text-xs text-skyAccent font-semibold">2022 – Sekarang</p>
+            <h3 class="font-serif text-lg font-semibold text-ink">Universitas Pamulang</h3>
+            <p class="text-sm text-muted">S1 Sistem Informasi (Semester TA)</p>
+          </div>
+          <div class="hairline-card rounded-2xl p-5 space-y-1">
+            <p class="text-xs text-muted font-semibold">2017 – 2020</p>
+            <h3 class="font-serif text-lg font-semibold text-ink">SMK Al-Islam Surakarta</h3>
+            <p class="text-sm text-muted">Teknik Komputer dan Jaringan</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="font-serif text-3xl font-semibold text-ink">Keahlian</h2>
+          <div class="hairline-card rounded-2xl p-6 flex flex-wrap gap-2.5 text-xs sm:text-sm">
+            <span class="rounded-full border border-line bg-panelAlt px-3.5 py-1.5">IT Support &amp; Infrastruktur</span>
+            <span class="rounded-full border border-line bg-panelAlt px-3.5 py-1.5">Cisco Packet Tracer</span>
+            <span class="rounded-full border border-line bg-panelAlt px-3.5 py-1.5">Dasar Manajemen Basis Data</span>
+            <span class="rounded-full border border-line bg-panelAlt px-3.5 py-1.5">Desain Website</span>
+            <span class="rounded-full border border-line bg-panelAlt px-3.5 py-1.5">AutoCAD</span>
+            <span class="rounded-full border border-line bg-panelAlt px-3.5 py-1.5">Microsoft Office &amp; Outlook</span>
+            <span class="rounded-full border border-line bg-panelAlt px-3.5 py-1.5">Google Business &amp; Google Ads</span>
+            <span class="rounded-full border border-line bg-panelAlt px-3.5 py-1.5">Operasional &amp; Manajemen Store</span>
+            <span class="rounded-full border border-line bg-panelAlt px-3.5 py-1.5">Digital Marketing &amp; Event Support</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Kontak -->
-    <section id="kontak" class="py-14 sm:py-18">
-      <div class="max-w-6xl mx-auto px-5 sm:px-8">
-        <div class="hairline-card rounded-3xl p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div class="space-y-2 max-w-xl">
-            <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-skyAccent">Korespondensi</p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Terbuka untuk peluang IT &amp; operasional</h2>
-            <p class="text-sm text-muted">
-              Email: <a href="mailto:agalfebriandreawan9@gmail.com" class="text-ink underline">agalfebriandreawan9@gmail.com</a> · WA: <a href="https://wa.me/6285602843921" target="_blank" rel="noopener noreferrer" class="text-ink underline">085602843921</a> · <a href="GANTI_LINK_LINKEDIN_KAMU" target="_blank" rel="noopener noreferrer" class="text-skyAccent underline">LinkedIn</a>
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-3 no-print">
-            <a href="GANTI_LINK_LINKEDIN_KAMU" target="_blank" rel="noopener noreferrer" class="rounded-full bg-cobalt px-5 py-3 text-sm font-semibold text-white hover:bg-blue-500">Buka LinkedIn</a>
-            <a href="https://wa.me/6285602843921" target="_blank" rel="noopener noreferrer" class="rounded-full border border-skyAccent/40 bg-panel px-5 py-3 text-sm font-semibold text-ink hover:border-skyAccent">Chat WA</a>
-          </div>
+    <section id="kontak" class="py-14">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 hairline-card rounded-3xl p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-1.5 text-sm">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">Kontak &amp; Domisili</h2>
+          <p class="text-muted">Permata Pamulang Blok A 3, RT01/RW03 Kec. Setu, Bakti Jaya, Kota Tangerang Selatan</p>
+          <p class="text-ink font-medium">0856-0284-3921 • agalfebriandreawan9@gmail.com</p>
+        </div>
+        <div class="flex flex-wrap gap-3 no-print">
+          <a href="https://www.linkedin.com/in/agal-febri-andreawan-aa0a2b1b4?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-500">LinkedIn</a>
+          <a href="https://wa.me/6285602843921" target="_blank" rel="noopener noreferrer" class="rounded-full border border-skyAccent/40 bg-panel px-5 py-2.5 text-sm font-semibold text-ink">WhatsApp</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Modal -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true">
-    <div class="w-full max-w-xl rounded-2xl bg-panel border border-line overflow-hidden">
-      <div class="flex items-start justify-between gap-4 border-b border-line px-6 py-5">
-        <div>
-          <p id="modal-kicker" class="text-[11px] uppercase tracking-[0.18em] font-semibold text-skyAccent"></p>
-          <h3 id="modal-title" class="font-serif text-2xl font-semibold text-ink mt-1"></h3>
-        </div>
-        <button type="button" id="modal-close" class="text-muted hover:text-ink cursor-pointer">✕</button>
-      </div>
-      <div class="px-6 py-5 space-y-3 text-sm text-muted">
-        <p id="modal-body"></p>
-        <ul id="modal-points" class="space-y-1 text-ink"></ul>
-      </div>
-      <div class="flex justify-end border-t border-line bg-night px-6 py-4">
-        <button type="button" id="modal-done" class="rounded-full bg-cobalt px-5 py-2 text-xs font-semibold text-white cursor-pointer">Tutup</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // Kontrol animasi laptop buka-tutup via JS
-    const laptopStage = document.getElementById('laptop-stage');
-    const toggleLaptopBtn = document.getElementById('toggle-laptop-btn');
-    let laptopOpenedByScroll = true;
-
-    toggleLaptopBtn?.addEventListener('click', () => {
-      laptopStage?.classList.toggle('is-open');
+    // Toggle detail pengalaman kerja
+    document.querySelectorAll('.exp-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = document.getElementById(btn.dataset.toggle);
+        if (!panel) return;
+        const open = panel.classList.toggle('is-open');
+        btn.textContent = open ? 'Sembunyikan Detail' : 'Klik untuk Tampilkan Detail';
+      });
     });
 
-    window.addEventListener('scroll', () => {
-      if (!laptopStage) return;
-      if (window.scrollY < 180 && !laptopOpenedByScroll) {
-        laptopStage.classList.add('is-open');
-        laptopOpenedByScroll = true;
-      } else if (window.scrollY >= 420 && laptopOpenedByScroll) {
-        laptopStage.classList.remove('is-open');
-        laptopOpenedByScroll = false;
-      }
-    }, { passive: true });
+    // Laptop buka-tutup
+    const laptopStage = document.getElementById('laptop-stage');
+    document.getElementById('toggle-laptop-btn')?.addEventListener('click', () => {
+      laptopStage?.classList.toggle('is-open');
+    });
 
     // Filter peran
     const roleButtons = document.querySelectorAll('.role-btn');
@@ -448,10 +431,9 @@
         const target = btn.dataset.filter;
         roleButtons.forEach((b) => {
           const active = b === btn;
-          b.setAttribute('aria-selected', String(active));
           b.className = active
-            ? 'role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-cobalt text-white transition-colors cursor-pointer'
-            : 'role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border border-line bg-panel text-ink hover:border-skyAccent hover:text-skyAccent transition-colors cursor-pointer';
+            ? 'role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold bg-cobalt text-white cursor-pointer'
+            : 'role-btn rounded-full px-4 py-2 text-xs sm:text-sm font-semibold border border-line bg-panel text-ink hover:border-skyAccent cursor-pointer';
         });
         filterItems.forEach((item) => {
           const roles = (item.dataset.role || '').split(' ');
@@ -460,46 +442,20 @@
       });
     });
 
-    // Modal
-    const projects = {
-      rab: { kicker: 'Skripsi • PT Caturgriya Naradipa', title: 'Sistem Informasi Estimasi RAB Konstruksi', body: 'Metode AHSP & Waterfall untuk rekapitulasi proyek.', points: ['• PHP, MySQL, Bootstrap, ekspor Excel', '• Multi-role Admin, Manager, Owner'] },
-      resep: { kicker: 'Riset F&B', title: 'Resep & Riset Minuman Komersial', body: 'Standarisasi takaran dan estimasi HPP.', points: ['• Konsistensi rasa jam sibuk', '• Catatan biaya bahan baku'] },
-      foto: { kicker: 'Arsip Visual', title: 'Fotografi Stok & Kurasi Visual', body: 'Koleksi foto stok bertema kucing & bokeh.', points: ['• Penamaan metadata rapi', '• Siap untuk materi pendukung'] },
-    };
-    const modal = document.getElementById('project-modal');
-    function openProjectModal(key) {
-      const d = projects[key];
-      if (!d) return;
-      document.getElementById('modal-kicker').textContent = d.kicker;
-      document.getElementById('modal-title').textContent = d.title;
-      document.getElementById('modal-body').textContent = d.body;
-      document.getElementById('modal-points').innerHTML = d.points.map((p) => `<li>${p}</li>`).join('');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-    function closeProjectModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-    document.getElementById('modal-close').addEventListener('click', closeProjectModal);
-    document.getElementById('modal-done').addEventListener('click', closeProjectModal);
-    modal.addEventListener('click', (e) => { if (e.target === modal) closeProjectModal(); });
-
-    // Salin kontak
+    // Toast copy
     function showToast(msg) {
       const wrap = document.getElementById('toast-container');
       const el = document.createElement('div');
-      el.className = 'rounded-full bg-cobalt text-white px-4 py-2.5 text-xs font-medium shadow-lg';
+      el.className = 'rounded-full bg-cobalt text-white px-4 py-2 text-xs font-medium shadow-lg';
       el.textContent = msg;
       wrap.appendChild(el);
-      setTimeout(() => el.remove(), 2400);
+      setTimeout(() => el.remove(), 2200);
     }
     document.querySelectorAll('.copy-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
         const val = btn.dataset.copy || '';
-        const label = btn.dataset.label || 'Kontak';
         try { await navigator.clipboard.writeText(val); } catch (_) {}
-        showToast(`${label} disalin: ${val}`);
+        showToast(`${btn.dataset.label} disalin: ${val}`);
       });
     });
   </script>
