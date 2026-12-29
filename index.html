@@ -30,6 +30,63 @@
       },
     };
   </script>
+  <!-- Smooth Scroll (Lenis) + Scroll Motion (GSAP) -->
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+  // 1. Smooth scroll ala Lenis (matikan otomatis kalau user prefer reduced motion)
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lenis = null;
+
+  if (!prefersReduced && window.Lenis) {
+    lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      touchMultiplier: 1.2,
+    });
+    if (window.gsap && window.ScrollTrigger) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+    }
+  }
+
+  // 2. Animasi masuk halus ala GSAP ScrollTrigger
+  if (!prefersReduced && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.hero-reveal', {
+      y: 22,
+      opacity: 0,
+      duration: 0.75,
+      stagger: 0.09,
+      ease: 'power3.out',
+      clearProps: 'transform',
+    });
+
+    gsap.utils.toArray('.section-reveal').forEach((el) => {
+      gsap.from(el, {
+        y: 24,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power2.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+        },
+      });
+    });
+  }
+</script>
   <style>
     body {
       background-color: #070b12;
